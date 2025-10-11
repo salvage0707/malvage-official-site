@@ -7,8 +7,13 @@
 ```
 src/
 ├── app/                          # Next.js App Router
+│   ├── _components/              # トップページ専用コンポーネント（colocation）
+│   │   ├── ProfileHeader/
+│   │   ├── AboutSection/
+│   │   └── ActivityTimeline/
 │   ├── (auth)/                   # 認証関連のルートグループ
 │   │   ├── login/
+│   │   │   ├── _components/      # loginページ専用コンポーネント
 │   │   │   ├── page.tsx          # Server Component
 │   │   │   └── actions.ts        # Server Actions
 │   │   └── register/
@@ -17,6 +22,7 @@ src/
 │   ├── (dashboard)/              # 認証後のルートグループ
 │   │   ├── layout.tsx            # Server Component
 │   │   ├── posts/
+│   │   │   ├── _components/      # postsページ専用コンポーネント
 │   │   │   ├── page.tsx          # Server Component
 │   │   │   ├── actions.ts        # Server Actions
 │   │   │   └── [id]/
@@ -39,13 +45,13 @@ src/
 │   └── page.tsx                  # トップページ（Server Component）
 │
 ├── components/
-│   ├── ui/                       # 汎用UIコンポーネント
-│   │   ├── Button/
-│   │   ├── Card/
-│   │   └── Modal/
-│   ├── features/                 # 機能別コンポーネント
-│   │   ├── auth/
-│   │   └── posts/
+│   ├── ui/                       # 汎用UIコンポーネント（shadcn/ui等）
+│   │   ├── button.tsx
+│   │   ├── card.tsx
+│   │   └── input.tsx
+│   ├── features/                 # ドメイン横断的な機能コンポーネント
+│   │   ├── auth/                 # 複数ページで使う認証関連
+│   │   └── comments/             # 複数ページで使うコメント機能
 │   ├── layouts/                  # レイアウトコンポーネント
 │   │   ├── Header/
 │   │   ├── Footer/
@@ -147,6 +153,73 @@ export type { CardHeaderProps } from './CardHeader';
 // Card.context.ts や内部ヘルパーは非公開
 ```
 
+## Colocation パターン（Next.js App Router）
+
+Next.js App Routerでは、`_`プレフィックスのディレクトリがルーティング対象外になるため、ページ専用コンポーネントを同じ階層に配置できます。
+
+### ページ専用コンポーネントの配置
+
+```
+app/
+├── _components/           # トップページ専用（app/page.tsx用）
+│   ├── ProfileHeader/
+│   ├── AboutSection/
+│   └── ActivityTimeline/
+│
+└── posts/
+    ├── _components/       # postsページ専用
+    │   ├── PostFilter/
+    │   └── PostGrid/
+    ├── page.tsx
+    └── actions.ts
+```
+
+### Colocation を使うべき場合
+
+✅ **app/(route)/_components/ に配置:**
+- そのページでしか使わないコンポーネント
+- ページ固有のビジネスロジックを持つ
+- 他のページで使う予定がない
+
+❌ **components/ に配置:**
+- 複数ページで使う汎用コンポーネント
+- ドメイン横断的な機能コンポーネント
+- 再利用可能なUIコンポーネント
+
+### 基本方針
+
+1. **デフォルトは Colocation**: まずは `_components/` に配置
+2. **再利用が必要になったら移動**: 2ページ目で使う時に `components/` へ
+3. **最初から共通とわかっているもの**: 最初から `components/ui/` や `components/features/` へ
+
+**例:**
+
+```tsx
+// app/_components/ProfileHeader/ProfileHeader.tsx
+// トップページ専用なので app/_components/ に配置
+
+export function ProfileHeader() {
+  return (
+    <header>
+      {/* トップページ固有のプロフィール表示 */}
+    </header>
+  );
+}
+```
+
+```tsx
+// components/features/auth/LoginForm/LoginForm.tsx
+// loginページとregisterページの両方で使うので components/features/ に配置
+
+export function LoginForm() {
+  return (
+    <form>
+      {/* 複数ページで使う認証フォーム */}
+    </form>
+  );
+}
+```
+
 ## Compound Components パターン
 
 より柔軟なAPIを提供したい場合は、Compound Componentsパターンを採用できます。
@@ -173,22 +246,39 @@ export const Modal = {
 
 ## 機能別コンポーネント (features)
 
-`components/features/` 配下では、ビジネスロジックを含むコンポーネントを配置します。
+`components/features/` 配下では、**複数ページで使うドメイン横断的な機能コンポーネント**を配置します。
+
+**重要:** 単一ページでしか使わないコンポーネントは `app/(route)/_components/` に配置してください（Colocation パターン）。
 
 ```
-components/features/posts/
-├── PostList/
-│   ├── PostList.tsx
-│   ├── PostListItem.tsx
-│   ├── use-posts.ts          # データフェッチのカスタムフック
-│   └── index.ts
+components/features/
+├── comments/              # コメント機能（複数ページで使用）
+│   ├── CommentList/
+│   │   ├── CommentList.tsx
+│   │   ├── CommentItem.tsx
+│   │   └── index.ts
+│   └── CommentForm/
+│       ├── CommentForm.tsx
+│       └── index.ts
 │
-└── PostCreateDialog/
-    ├── PostCreateDialog.tsx
-    ├── PostCreateForm.tsx
-    ├── use-create-post.ts    # データ作成のカスタムフック
-    └── index.ts
+└── auth/                  # 認証関連（複数ページで使用）
+    ├── LoginForm/
+    │   ├── LoginForm.tsx
+    │   ├── use-login.ts
+    │   └── index.ts
+    └── SignupForm/
+        ├── SignupForm.tsx
+        └── index.ts
 ```
+
+**features/ に配置する判断基準:**
+- ✅ 2つ以上のページで使われる
+- ✅ ドメイン固有のビジネスロジックを持つ
+- ✅ 複雑なデータフェッチングや状態管理を含む
+
+**app/_components/ に配置すべきもの:**
+- ❌ 単一ページでしか使わない
+- ❌ ページ固有のレイアウトやUI
 
 ## re-exportパターンの使い分け
 
@@ -225,6 +315,22 @@ components/features/posts/
 | 型定義 | `PascalCase` | `type ButtonProps`, `interface User` |
 
 ## 判断基準とベストプラクティス
+
+### コンポーネントの配置場所を決める
+
+**フローチャート:**
+
+1. **そのページでしか使わない？**
+   - YES → `app/(route)/_components/` に配置（Colocation）
+   - NO → 次へ
+
+2. **shadcn/uiのような汎用UIコンポーネント？**
+   - YES → `components/ui/` に配置
+   - NO → 次へ
+
+3. **複数ページで使うビジネスロジックを持つ？**
+   - YES → `components/features/` に配置
+   - NO → `components/layouts/` や `components/providers/` を検討
 
 ### コンポーネントをディレクトリにまとめる条件
 
@@ -274,20 +380,46 @@ export async function createPost(formData: FormData) {
 
 ### カスタムフックでのデータフェッチ
 
-`components/features/` 配下のカスタムフックでデータフェッチングロジックを集約します。
+カスタムフックは以下の場所に配置します：
 
+**ページ専用のフック:**
 ```tsx
-// components/features/posts/PostList/use-posts.ts
+// app/posts/_components/PostList/use-posts.ts
 "use client";
 
 export function usePosts() {
-  // データフェッチングロジック
+  // postsページ専用のデータフェッチング
   const posts = /* ... */;
 
   return {
     posts,
     isLoading: posts === undefined,
   };
+}
+```
+
+**複数ページで使うフック:**
+```tsx
+// components/features/comments/CommentList/use-comments.ts
+"use client";
+
+export function useComments(postId: string) {
+  // 複数ページで使うコメント取得フック
+  const comments = /* ... */;
+
+  return {
+    comments,
+    isLoading: comments === undefined,
+  };
+}
+```
+
+**汎用的なフック（ビジネスロジックなし）:**
+```tsx
+// hooks/use-debounce.ts
+export function useDebounce<T>(value: T, delay: number) {
+  // ドメインに依存しない汎用フック
+  // ...
 }
 ```
 
