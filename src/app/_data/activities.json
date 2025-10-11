@@ -1,0 +1,67 @@
+[
+  {
+    "id": "2025-personal-site",
+    "year": 2025,
+    "month": 1,
+    "day": 15,
+    "type": "project",
+    "title": "個人サイトをリリース",
+    "description": "Next.js 15 + Tailwind CSS v4で個人ポートフォリオサイトを構築してVercelにデプロイ",
+    "tags": ["Next.js", "TypeScript"]
+  },
+  {
+    "id": "2025-nextjs-article",
+    "year": 2025,
+    "month": 1,
+    "day": 10,
+    "type": "article",
+    "title": "Zennに「Next.js 15で始めるApp Router入門」を投稿",
+    "description": "App Routerの基本的な使い方とServer Componentsについて解説"
+  },
+  {
+    "id": "2024-todo-app",
+    "year": 2024,
+    "month": 12,
+    "day": 20,
+    "type": "project",
+    "title": "ToDoアプリをGitHubで公開",
+    "description": "学習用に作成したToDoアプリをオープンソースとして公開",
+    "tags": ["React", "TypeScript"]
+  },
+  {
+    "id": "2024-typescript-article",
+    "year": 2024,
+    "month": 11,
+    "day": 5,
+    "type": "article",
+    "title": "Zennに「TypeScriptの型安全性を活かす実践テクニック」を投稿",
+    "description": "実務で使える型定義のパターンとTips"
+  },
+  {
+    "id": "2024-react-start",
+    "year": 2024,
+    "month": 9,
+    "day": 15,
+    "type": "news",
+    "title": "Reactの学習を開始",
+    "description": "公式ドキュメントとUdemyの講座でReactを集中的に学習"
+  },
+  {
+    "id": "2024-github-start",
+    "year": 2024,
+    "month": 6,
+    "day": 1,
+    "type": "news",
+    "title": "GitHubアカウントを作成して活動開始",
+    "description": "学習した内容をGitHubで管理し始める"
+  },
+  {
+    "id": "2023-programming-start",
+    "year": 2023,
+    "month": 8,
+    "day": 10,
+    "type": "news",
+    "title": "プログラミング学習を開始",
+    "description": "HTML/CSS/JavaScriptの基礎から学習をスタート"
+  }
+]
