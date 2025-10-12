@@ -20,8 +20,12 @@ const mPlusRounded = M_PLUS_Rounded_1c({
 });
 
 export const metadata: Metadata = {
-  title: "malvageee | ポートフォリオ",
-  description: "包丁を置いてキーボードを握った元日本料理人。現在はスマートキャンプで開発チームリーダー。",
+  title: {
+    template: "%s | malvageee",
+    default: "Home",
+  },
+  description:
+    "包丁を置いてキーボードを握った元日本料理人。現在はスマートキャンプで開発チームリーダー。",
 };
 
 export default function RootLayout({

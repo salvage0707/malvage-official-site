@@ -7,7 +7,9 @@ export function ProfileHeader() {
         <ProfileAvatar />
         <div>
           <h1 className="text-2xl font-bold">まるべいじ（malvageee）</h1>
-          <p className="text-muted-foreground mt-1">元日本料理人のWebエンジニア</p>
+          <p className="text-muted-foreground mt-1">
+            元日本料理人のWebエンジニア
+          </p>
         </div>
       </div>
     </header>

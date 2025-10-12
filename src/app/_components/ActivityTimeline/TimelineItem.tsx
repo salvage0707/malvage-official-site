@@ -1,3 +1,5 @@
+import { format } from "date-fns";
+import { ja } from "date-fns/locale";
 import { TimelineIcon } from "./TimelineIcon";
 import type { Activity } from "./types";
 
@@ -6,29 +8,32 @@ interface TimelineItemProps {
 }
 
 export function TimelineItem({ activity }: TimelineItemProps) {
-  const { year, month, day, type, title, description, tags } = activity;
-  const formattedDate = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  const { year, month, day, type, title, description } = activity;
+
+  // Date オブジェクトを作成
+  const date = new Date(year, month - 1, day);
+
+  // date-fns で日付をフォーマット（ゼロ埋めなし）
+  const formattedDate = format(date, "M月d日", { locale: ja });
+
+  const typeLabel = {
+    project: "プロジェクト",
+    article: "記事",
+    news: "ニュース",
+  }[type];
 
   return (
     <article className="relative pl-12">
       <TimelineIcon type={type} />
 
-      <time className="text-sm text-muted-foreground">{formattedDate}</time>
+      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+        <span className="text-xs px-2 py-0.5 bg-primary/10 text-primary rounded">
+          {typeLabel}
+        </span>
+        <time>{formattedDate}</time>
+      </div>
       <h4 className="font-medium mt-1 mb-2">{title}</h4>
       <p className="text-sm text-muted-foreground mb-2">{description}</p>
-
-      {tags && tags.length > 0 && (
-        <div className="flex gap-2">
-          {tags.map((tag) => (
-            <span
-              key={tag}
-              className="text-xs px-2 py-1 bg-primary/10 text-primary rounded"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      )}
     </article>
   );
 }
