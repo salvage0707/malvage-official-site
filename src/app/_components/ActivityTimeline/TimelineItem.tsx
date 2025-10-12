@@ -1,6 +1,5 @@
 import { format } from "date-fns";
 import { ja } from "date-fns/locale";
-import { ExternalLink } from "lucide-react";
 import { TimelineIcon } from "./TimelineIcon";
 import type { Activity } from "./types";
 
