@@ -25,8 +25,7 @@ export const metadata: Metadata = {
     template: "%s | malvageee",
     default: "Home",
   },
-  description:
-    "包丁を置いてキーボードを握った元日本料理人。現在はスマートキャンプで開発チームリーダー。",
+  description: "元日本料理人エンジニア。現在は開発チームリーダーしてます。",
   icons: {
     icon: [
       { url: "/icon.png", type: "image/png" },
