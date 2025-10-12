@@ -1,67 +1,86 @@
 [
   {
-    "id": "2025-personal-site",
+    "id": "2025-devin-article",
     "year": 2025,
-    "month": 1,
-    "day": 15,
-    "type": "project",
-    "title": "個人サイトをリリース",
-    "description": "Next.js 15 + Tailwind CSS v4で個人ポートフォリオサイトを構築してVercelにデプロイ",
-    "tags": ["Next.js", "TypeScript"]
-  },
-  {
-    "id": "2025-nextjs-article",
-    "year": 2025,
-    "month": 1,
-    "day": 10,
+    "month": 6,
+    "day": 6,
     "type": "article",
-    "title": "Zennに「Next.js 15で始めるApp Router入門」を投稿",
-    "description": "App Routerの基本的な使い方とServer Componentsについて解説"
+    "title": "Devinさんもメンバーなのでエラー調査してくれますよね??",
+    "link": "https://zenn.dev/smartcamp/articles/77a4b99f032069"
   },
   {
-    "id": "2024-todo-app",
-    "year": 2024,
-    "month": 12,
+    "id": "2025-nmc-demo",
+    "year": 2025,
+    "month": 2,
     "day": 20,
     "type": "project",
-    "title": "ToDoアプリをGitHubで公開",
-    "description": "学習用に作成したToDoアプリをオープンソースとして公開",
-    "tags": ["React", "TypeScript"]
+    "title": "notion-md-converterのデモサイトを公開",
+    "description": "Web上からNotionをプラットフォームごとのMarkdownに変換できるサービス",
+    "link": "https://nmc-demo.malvageee.com/"
   },
   {
-    "id": "2024-typescript-article",
-    "year": 2024,
-    "month": 11,
-    "day": 5,
-    "type": "article",
-    "title": "Zennに「TypeScriptの型安全性を活かす実践テクニック」を投稿",
-    "description": "実務で使える型定義のパターンとTips"
-  },
-  {
-    "id": "2024-react-start",
-    "year": 2024,
-    "month": 9,
+    "id": "2025-nmc-article",
+    "year": 2025,
+    "month": 2,
     "day": 15,
-    "type": "news",
-    "title": "Reactの学習を開始",
-    "description": "公式ドキュメントとUdemyの講座でReactを集中的に学習"
+    "type": "article",
+    "title": "Notionからmarkdownに変換するOSSを公開しました（Zennも対応）",
+    "link": "https://zenn.dev/smartcamp/articles/4b3e05623bf11e"
   },
   {
-    "id": "2024-github-start",
+    "id": "2025-nmc-release",
+    "year": 2025,
+    "month": 1,
+    "day": 15,
+    "type": "project",
+    "title": "notion-md-converterをOSSリリース",
+    "description": "NotionをZennやQiita、HatenaBlogなどのMarkdown形式に変換するライブラリ",
+    "link": "https://github.com/salvage0707/notion-md-converter"
+  },
+  {
+    "id": "2024-nextjs-middleware",
     "year": 2024,
-    "month": 6,
+    "month": 8,
+    "day": 16,
+    "type": "article",
+    "title": "Next.jsのmiddlewareをカッコよく分割する",
+    "link": "https://zenn.dev/smartcamp/articles/92207e343f8a79"
+  },
+  {
+    "id": "2023-tellgpt-release",
+    "year": 2023,
+    "month": 4,
+    "day": 20,
+    "type": "project",
+    "title": "ChatGPTと電話できるサービス\"TellGPT\"をβリリース",
+    "description": "電話でChatGPTと会話できる革新的なサービスをリリース",
+    "link": "https://zenn.dev/salvage0707/articles/40fae37c0142fe"
+  },
+  {
+    "id": "2023-n8n-article",
+    "year": 2023,
+    "month": 3,
+    "day": 11,
+    "type": "article",
+    "title": "n8n（IFTTT,Zappierの代替）をセルフホストして自動化を快適にする",
+    "link": "https://zenn.dev/salvage0707/articles/932b58caa7c9bd"
+  },
+  {
+    "id": "2018-career-change",
+    "year": 2018,
+    "month": 1,
     "day": 1,
     "type": "news",
-    "title": "GitHubアカウントを作成して活動開始",
-    "description": "学習した内容をGitHubで管理し始める"
+    "title": "日本料理人からエンジニアに転身",
+    "description": "料理人としてのキャリアを経て、エンジニアとしての道を歩み始める"
   },
   {
-    "id": "2023-programming-start",
-    "year": 2023,
-    "month": 8,
-    "day": 10,
+    "id": "2016-chef-work",
+    "year": 2016,
+    "month": 1,
+    "day": 1,
     "type": "news",
-    "title": "プログラミング学習を開始",
-    "description": "HTML/CSS/JavaScriptの基礎から学習をスタート"
+    "title": "日本料理店で勤務",
+    "description": "日本料理人として飲食業界でキャリアをスタート"
   }
 ]

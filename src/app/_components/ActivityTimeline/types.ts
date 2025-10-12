@@ -8,5 +8,6 @@ export interface Activity {
   type: ActivityType;
   title: string;
   description: string;
+  link?: string;
   tags?: string[];
 }

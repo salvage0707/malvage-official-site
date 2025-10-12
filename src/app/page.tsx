@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageFooter } from "@/components/layouts/PageFooter";
 import { AboutSection } from "./_components/AboutSection";
 import type { Activity } from "./_components/ActivityTimeline";
@@ -5,11 +6,10 @@ import { ActivityTimeline } from "./_components/ActivityTimeline";
 import { ProfileHeader } from "./_components/ProfileHeader";
 import { SocialLinks } from "./_components/ProfileHeader/SocialLinks";
 import activitiesData from "./_data/activities.json";
-import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Home",
+    absolute: "malvageee",
   },
 };
 
