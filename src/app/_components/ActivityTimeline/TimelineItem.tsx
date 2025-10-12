@@ -42,7 +42,6 @@ export function TimelineItem({ activity }: TimelineItemProps) {
           className="inline-flex items-center gap-2 text-base font-medium mt-1 mb-2 hover:text-primary transition-colors"
         >
           {title}
-          <ExternalLink className="w-4 h-4" />
         </a>
       ) : (
         <h4 className="text-base font-medium mt-1 mb-2">{title}</h4>
