@@ -56,7 +56,6 @@ pnpm format
 ```bash
 pnpm format  # コードフォーマット
 pnpm lint    # Lintチェック
-pnpm build   # ビルドエラー確認
 ```
 
 ### 3. コミット
