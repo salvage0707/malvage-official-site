@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, M_PLUS_Rounded_1c } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,9 +12,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const mPlusRounded = M_PLUS_Rounded_1c({
+  weight: ["300", "400", "500", "700"],
+  variable: "--font-m-plus-rounded",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "[名前] | ポートフォリオ",
-  description: "料理人からエンジニアへ。丁寧なコードを書きます。",
+  title: "malvageee | ポートフォリオ",
+  description: "包丁を置いてキーボードを握った元日本料理人。現在はスマートキャンプで開発チームリーダー。",
 };
 
 export default function RootLayout({
@@ -25,7 +32,7 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${mPlusRounded.variable} antialiased`}
       >
         {children}
       </body>
