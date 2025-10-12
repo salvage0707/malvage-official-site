@@ -6,7 +6,7 @@ export function ProfileHeader() {
       <div className="flex items-center gap-4">
         <ProfileAvatar />
         <div>
-          <h1 className="text-2xl font-bold">malvageee</h1>
+          <h1 className="text-2xl font-bold">まるべいじ（malvageee）</h1>
           <p className="text-muted-foreground mt-1">元日本料理人のWebエンジニア</p>
         </div>
       </div>
