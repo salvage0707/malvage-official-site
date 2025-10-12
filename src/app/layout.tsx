@@ -27,6 +27,16 @@ export const metadata: Metadata = {
   },
   description:
     "包丁を置いてキーボードを握った元日本料理人。現在はスマートキャンプで開発チームリーダー。",
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png" },
+      { url: "/malvageee/icon.png", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png", type: "image/png" }],
+  },
+  openGraph: {
+    images: ["/malvageee/icon.png"],
+  },
 };
 
 export default function RootLayout({
