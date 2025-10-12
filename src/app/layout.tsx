@@ -36,7 +36,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <GoogleTagManager gtmId="GTM-XYZ" />
+      {process.env.NODE_ENV === "production" && (
+        <GoogleTagManager gtmId="GTM-XYZ" />
+      )}
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${mPlusRounded.variable} antialiased`}
       >
