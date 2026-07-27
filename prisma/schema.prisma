@@ -1,0 +1,29 @@
+// Prisma スキーマの単一ソース。
+// スキーマ変更時は本ファイルを編集 → `pnpm db:new <name>` で SQL を生成 → 目視レビュー → `pnpm db:migrate` で適用。
+// `prisma migrate dev` は使わない。詳細: docs/server-backend.md
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  // Cloudflare Workers（workerd）ランタイム向けに生成する（Rust-free TS generator）。
+  runtime  = "workerd"
+}
+
+datasource db {
+  provider = "sqlite"
+  // 接続 URL は prisma.config.ts 経由（migrate diff 用）。
+  // 実行時は @prisma/adapter-d1 で D1 に接続する。
+}
+
+/// サンプルモデル。テンプレート利用時は差し替えるか削除する。
+model Post {
+  id        Int     @id @default(autoincrement())
+  title     String
+  body      String?
+  authorId  String  @map("author_id")
+  published Boolean @default(false)
+  createdAt BigInt  @map("created_at") // unix ms
+
+  @@index([authorId, createdAt], map: "idx_posts_author_created")
+  @@map("posts")
+}

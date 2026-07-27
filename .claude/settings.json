@@ -1,0 +1,66 @@
+{
+  "worktree": {
+    "symlinkDirectories": ["node_modules"]
+  },
+  "permissions": {
+    "deny": [
+      "Read(./dist/**)",
+      "Read(./.output/**)",
+      "Read(./.wrangler/**)",
+      "Read(./.tanstack/**)",
+      "Read(./.nitro/**)",
+      "Read(./src/routeTree.gen.ts)",
+      "Bash(wrangler deploy)",
+      "Bash(wrangler deploy --env production*)",
+      "Bash(wrangler deploy -e production*)",
+      "Bash(*wrangler deploy --env production*)",
+      "Bash(*wrangler deploy -e production*)",
+      "Bash(pnpm deploy:prod*)",
+      "Bash(pnpm run deploy:prod*)",
+      "Bash(*wrangler delete*)",
+      "Bash(*wrangler secret put*)",
+      "Bash(*wrangler d1 * --remote*)",
+      "Bash(*wrangler d1 * --env production*)",
+      "Bash(pnpm db:migrate:prod*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/setup-deps.sh",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "EnterWorktree",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/setup-deps.sh",
+            "timeout": 120
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/auto-format.sh"
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/auto-lint.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

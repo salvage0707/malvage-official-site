@@ -1,0 +1,76 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":pinDevDependencies",
+    "schedule:weekly"
+  ],
+  "labels": ["dependencies"],
+  "rangeStrategy": "pin",
+  "minimumReleaseAge": "3 days",
+  "vulnerabilityAlerts": {
+    "labels": ["security"],
+    "schedule": ["at any time"],
+    "minimumReleaseAge": "0 days"
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 5am on monday"]
+  },
+  "packageRules": [
+    {
+      "description": "devDependencies の patch/minor は自動マージ",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "dependencies の patch は自動マージ",
+      "matchDepTypes": ["dependencies"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "automergeType": "pr",
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "TanStack 関連をグループ化（patch/minor）",
+      "matchPackageNames": ["@tanstack/**"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "groupName": "tanstack",
+      "automerge": false
+    },
+    {
+      "description": "lint/format ツールをグループ化（patch/minor）",
+      "matchPackageNames": [
+        "oxlint",
+        "oxfmt",
+        "oxlint-tsgolint",
+        "eslint",
+        "eslint-*",
+        "typescript-eslint"
+      ],
+      "matchUpdateTypes": ["patch", "minor"],
+      "groupName": "linting-tools"
+    },
+    {
+      "description": "testing ツールをグループ化（patch/minor）",
+      "matchPackageNames": ["vitest", "@testing-library/*", "jsdom"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "groupName": "testing-tools"
+    },
+    {
+      "description": "React 関連をグループ化（patch/minor）",
+      "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "groupName": "react"
+    },
+    {
+      "description": "major アップデートは個別PR",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "minimumReleaseAge": "7 days"
+    }
+  ]
+}

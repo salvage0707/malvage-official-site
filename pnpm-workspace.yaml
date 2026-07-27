@@ -1,0 +1,9 @@
+allowBuilds:
+  "@prisma/engines": true
+  esbuild: true
+  lefthook: true
+  lightningcss: true
+  prisma: true
+  sharp: true
+  unrs-resolver: true
+  workerd: true

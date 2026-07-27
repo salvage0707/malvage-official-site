@@ -1,0 +1,55 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "malvage-official-site",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry",
+  "migrations_dir": "migrations",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "malvage-official-site-db",
+      // `wrangler d1 create <name>` の出力 ID に差し替える（ローカル開発だけなら未設定でも動く）
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+    },
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true,
+      "invocation_logs": true,
+    },
+    "traces": {
+      "enabled": true,
+      "persist": true,
+      "head_sampling_rate": 1,
+    },
+  },
+  // named environment はトップレベルの binding を継承しないため、
+  // D1 などの binding を追加する場合は各 env に明示的に再定義する必要がある。
+  "env": {
+    "staging": {
+      "name": "malvage-official-site-staging",
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "malvage-official-site-staging-db",
+          "database_id": "REPLACE_WITH_STAGING_D1_DATABASE_ID",
+        },
+      ],
+    },
+    "production": {
+      "name": "malvage-official-site",
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "malvage-official-site-prod-db",
+          "database_id": "REPLACE_WITH_PRODUCTION_D1_DATABASE_ID",
+        },
+      ],
+    },
+  },
+}

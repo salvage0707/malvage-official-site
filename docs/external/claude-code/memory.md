@@ -13,7 +13,7 @@ Claude Code offers four memory locations in a hierarchical structure, each servi
 | **Enterprise policy**      | macOS: `/Library/Application Support/ClaudeCode/CLAUDE.md`<br />Linux: `/etc/claude-code/CLAUDE.md`<br />Windows: `C:\ProgramData\ClaudeCode\CLAUDE.md` | Organization-wide instructions managed by IT/DevOps | Company coding standards, security policies, compliance requirements | All users in organization       |
 | **Project memory**         | `./CLAUDE.md` or `./.claude/CLAUDE.md`                                                                                                                  | Team-shared instructions for the project            | Project architecture, coding standards, common workflows             | Team members via source control |
 | **User memory**            | `~/.claude/CLAUDE.md`                                                                                                                                   | Personal preferences for all projects               | Code styling preferences, personal tooling shortcuts                 | Just you (all projects)         |
-| **Project memory (local)** | `./CLAUDE.local.md`                                                                                                                                     | Personal project-specific preferences               | *(Deprecated, see below)* Your sandbox URLs, preferred test data     | Just you (current project)      |
+| **Project memory (local)** | `./CLAUDE.local.md`                                                                                                                                     | Personal project-specific preferences               | _(Deprecated, see below)_ Your sandbox URLs, preferred test data     | Just you (current project)      |
 
 All memory files are automatically loaded into Claude Code's context when launched. Files higher in the hierarchy take precedence and are loaded first, providing a foundation that more specific memories build upon.
 
@@ -45,7 +45,7 @@ Imported files can recursively import additional files, with a max-depth of 5 ho
 
 ## How Claude looks up memories
 
-Claude Code reads memories recursively: starting in the cwd, Claude Code recurses up to (but not including) the root directory */* and reads any CLAUDE.md or CLAUDE.local.md files it finds. This is especially convenient when working in large repositories where you run Claude Code in *foo/bar/*, and have memories in both *foo/CLAUDE.md* and *foo/bar/CLAUDE.md*.
+Claude Code reads memories recursively: starting in the cwd, Claude Code recurses up to (but not including) the root directory _/_ and reads any CLAUDE.md or CLAUDE.local.md files it finds. This is especially convenient when working in large repositories where you run Claude Code in _foo/bar/_, and have memories in both _foo/CLAUDE.md_ and _foo/bar/CLAUDE.md_.
 
 Claude will also discover CLAUDE.md nested in subtrees under your current working directory. Instead of loading them at launch, they are only included when Claude reads files in those subtrees.
 
@@ -70,17 +70,17 @@ Suppose you want to set up a CLAUDE.md file to store important project informati
 Bootstrap a CLAUDE.md for your codebase with the following command:
 
 ```
-> /init 
+> /init
 ```
 
 <Tip>
   Tips:
 
-  * Include frequently used commands (build, test, lint) to avoid repeated searches
-  * Document code style preferences and naming conventions
-  * Add important architectural patterns specific to your project
-  * CLAUDE.md memories can be used for both instructions shared with your team and for your individual preferences.
-</Tip>
+- Include frequently used commands (build, test, lint) to avoid repeated searches
+- Document code style preferences and naming conventions
+- Add important architectural patterns specific to your project
+- CLAUDE.md memories can be used for both instructions shared with your team and for your individual preferences.
+  </Tip>
 
 ## Organization-level memory management
 
@@ -90,14 +90,14 @@ To set up organization-level memory management:
 
 1. Create the enterprise memory file in the appropriate location for your operating system:
 
-* macOS: `/Library/Application Support/ClaudeCode/CLAUDE.md`
-* Linux/WSL: `/etc/claude-code/CLAUDE.md`
-* Windows: `C:\ProgramData\ClaudeCode\CLAUDE.md`
+- macOS: `/Library/Application Support/ClaudeCode/CLAUDE.md`
+- Linux/WSL: `/etc/claude-code/CLAUDE.md`
+- Windows: `C:\ProgramData\ClaudeCode\CLAUDE.md`
 
 2. Deploy via your configuration management system (MDM, Group Policy, Ansible, etc.) to ensure consistent distribution across all developer machines.
 
 ## Memory best practices
 
-* **Be specific**: "Use 2-space indentation" is better than "Format code properly".
-* **Use structure to organize**: Format each individual memory as a bullet point and group related memories under descriptive markdown headings.
-* **Review periodically**: Update memories as your project evolves to ensure Claude is always using the most up to date information and context.
+- **Be specific**: "Use 2-space indentation" is better than "Format code properly".
+- **Use structure to organize**: Format each individual memory as a bullet point and group related memories under descriptive markdown headings.
+- **Review periodically**: Update memories as your project evolves to ensure Claude is always using the most up to date information and context.

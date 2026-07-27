@@ -1,0 +1,7 @@
+# worktree 作成時にメインチェックアウトからコピーする gitignore 済みファイル
+# （.gitignore 構文。追跡されているファイルはコピー対象外）
+.env
+.env.local
+*.local
+.dev.vars
+.dev.vars.*
