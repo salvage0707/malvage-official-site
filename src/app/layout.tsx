@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, M_PLUS_Rounded_1c } from "next/font/google";
 import "./globals.css";
 import { GoogleTagManager } from "@next/third-parties/google";
+import { siteDescription, siteName, siteUrl } from "./_data/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,20 +22,18 @@ const mPlusRounded = M_PLUS_Rounded_1c({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    template: "%s | malvageee",
-    default: "Home",
+    template: `%s | ${siteName}`,
+    default: siteName,
   },
-  description: "元日本料理人エンジニア。現在は開発チームリーダーしてます。",
+  description: siteDescription,
   icons: {
     icon: [
       { url: "/icon.png", type: "image/png" },
       { url: "/malvageee/icon.png", type: "image/png" },
     ],
     apple: [{ url: "/apple-icon.png", type: "image/png" }],
-  },
-  openGraph: {
-    images: ["/malvageee/icon.png"],
   },
 };
 
