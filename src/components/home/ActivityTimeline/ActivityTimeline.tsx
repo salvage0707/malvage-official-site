@@ -27,14 +27,14 @@ export function ActivityTimeline({ activities, limit }: ActivityTimelineProps) {
     .sort((a, b) => b - a);
 
   return (
-    <section id="activity" className="mt-20">
+    <section id="activity" className="mt-16 border-t pt-10">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-sm font-semibold tracking-wide text-cyan-700 uppercase dark:text-cyan-300">
+          <p className="text-sm font-semibold text-cyan-700 dark:text-cyan-300">
             Activity
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">
-            最新の発信と活動
+            最新の発信
           </h2>
         </div>
         <a
@@ -51,7 +51,7 @@ export function ActivityTimeline({ activities, limit }: ActivityTimelineProps) {
         {/* Timeline vertical line */}
         <div className="absolute left-[11px] top-0 bottom-0 w-[2px] bg-border" />
 
-        <div className="space-y-12">
+        <div className="space-y-8">
           {years.map((year) => (
             <TimelineYear
               key={year}

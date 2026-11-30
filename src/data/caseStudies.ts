@@ -20,18 +20,17 @@ export const caseStudies: CaseStudy[] = [
     eyebrow: "AI開発ツール",
     title: "AI開発ツールの導入検証と運用整理",
     problem:
-      "エラー調査や開発補助をAIに任せたいが、何をどこまで任せられるか、チームでどう運用するかが分かりにくい。",
-    role: "開発リードの立場から、DevinやClaudeなどのAI開発ツールの導入検証、利用範囲の整理、運用上の論点洗い出しを実施。",
-    outcome:
-      "エラー調査やチーム利用の知見を公開し、AIツール導入の判断材料や運用設計の参考になる情報を発信。",
-    tags: ["AI導入", "開発プロセス", "チーム運用"],
+      "AIに調査や開発補助を任せたいが、活用範囲や運用方法が決められない。",
+    role: "DevinやClaudeの導入検証、利用範囲の整理、運用上の論点洗い出しを実施。",
+    outcome: "導入判断や運用設計に使える知見を公開記事として整理。",
+    tags: ["AI導入", "開発プロセス"],
     links: [
       {
-        label: "Devinを使った調査事例",
+        label: "Devinの調査事例",
         url: "https://zenn.dev/smartcamp/articles/77a4b99f032069",
       },
       {
-        label: "Claude Teamの機能整理",
+        label: "Claude Teamの整理",
         url: "https://zenn.dev/smartcamp/articles/a6e7078b82f247",
       },
     ],
@@ -40,12 +39,10 @@ export const caseStudies: CaseStudy[] = [
     id: "team-ownership",
     eyebrow: "チーム運営",
     title: "プロジェクトが迷子にならないオーナー制度",
-    problem:
-      "プロジェクトの責任者が曖昧だと、意思決定やタスクの優先順位づけが滞りやすい。",
-    role: "開発リードとして、オーナー制度の運用設計と導入を進め、チームで再現できる形に整理。",
-    outcome:
-      "制度の目的や運用方法を公開記事としてまとめ、開発プロセス改善の知見として共有。",
-    tags: ["開発リード", "プロセス改善", "ドキュメント"],
+    problem: "責任者が曖昧だと、意思決定や優先順位づけが滞りやすい。",
+    role: "開発リードとして、オーナー制度の運用設計と導入を推進。",
+    outcome: "制度の目的や運用方法を、再現できる公開記事として整理。",
+    tags: ["開発リード", "プロセス改善"],
     links: [
       {
         label: "オーナー制度の記事",
@@ -57,15 +54,13 @@ export const caseStudies: CaseStudy[] = [
     id: "notion-md-converter",
     eyebrow: "OSS開発",
     title: "notion-md-converterの開発・公開",
-    problem:
-      "Notionに書いた技術記事やドキュメントを、ZennやQiitaなど各サービス向けMarkdownに直す手間がある。",
-    role: "課題設定からライブラリ設計、実装、公開、デモサイト作成、継続改善までを個人で担当。",
-    outcome:
-      "OSSとして公開し、デモサイトと複数の解説記事で利用方法を提示。実用性と継続保守を両立。",
-    tags: ["TypeScript", "OSS", "0→1開発"],
+    problem: "Notionの内容を各サービス向けMarkdownに変換する手間がある。",
+    role: "ライブラリ設計、実装、公開、デモサイト作成、継続改善までを担当。",
+    outcome: "OSSとして公開し、デモサイトと解説記事で利用方法を提示。",
+    tags: ["TypeScript", "0→1開発"],
     links: [
       {
-        label: "GitHubリポジトリ",
+        label: "GitHub",
         url: "https://github.com/salvage0707/notion-md-converter",
       },
       {

@@ -10,9 +10,9 @@ export function SectionHeading({
   description,
 }: SectionHeadingProps) {
   return (
-    <div className="max-w-3xl">
+    <div className="max-w-2xl">
       {eyebrow && (
-        <p className="text-sm font-semibold tracking-wide text-cyan-700 uppercase dark:text-cyan-300">
+        <p className="text-sm font-semibold text-cyan-700 dark:text-cyan-300">
           {eyebrow}
         </p>
       )}

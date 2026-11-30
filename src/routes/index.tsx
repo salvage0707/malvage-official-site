@@ -98,7 +98,7 @@ function Home() {
           <ServicesSection />
           <CaseStudiesSection />
           <AboutSection />
-          <ActivityTimeline activities={activities} limit={8} />
+          <ActivityTimeline activities={activities} limit={6} />
           <ContactSection />
         </div>
       </main>
