@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 const mPlusRounded = M_PLUS_Rounded_1c({
   weight: ["300", "400", "500", "700"],
   variable: "--font-m-plus-rounded",
-  subsets: ["latin"],
+  preload: false,
   display: "swap",
 });
 
