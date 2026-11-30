@@ -24,7 +24,7 @@ pnpm preview    # ビルド済みアプリのローカルプレビュー
 pnpm deploy     # Cloudflare Workers へデプロイ
 ```
 
-`pnpm deploy` には Cloudflare アカウントの認証（`wrangler login` または API トークン）が必要です。
+`pnpm deploy` には Cloudflare アカウントの認証（`wrangler login` または API トークン）が必要です。Vercelからの切替手順は [docs/cloudflare-cutover-plan.md](docs/cloudflare-cutover-plan.md) を参照してください。
 
 ## 構成
 

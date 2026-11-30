@@ -11,5 +11,20 @@
   "observability": {
     "enabled": true
   },
-  "upload_source_maps": true
+  "upload_source_maps": true,
+  "workers_dev": true,
+  "env": {
+    "staging": {
+      "name": "malvage-official-site-staging"
+    },
+    "production": {
+      "name": "malvage-official-site",
+      "routes": [
+        {
+          "pattern": "malvageee.com",
+          "custom_domain": true
+        }
+      ]
+    }
+  }
 }

@@ -49,11 +49,12 @@ pnpm format
 ### Cloudflare Workers へのデプロイ
 
 ```bash
-pnpm deploy
+pnpm deploy:staging  # staging Worker
+pnpm deploy:prod     # production Worker + malvageee.com
 ```
 
-- `wrangler login`、または `CLOUDFLARE_API_TOKEN` の設定が必要です
-- カスタムドメインの切り替えはデプロイとは別作業です
+- `wrangler login`、または `CLOUDFLARE_ACCOUNT_ID` と `CLOUDFLARE_API_TOKEN` の設定が必要です
+- Vercelからの切替手順は `docs/cloudflare-cutover-plan.md` を参照してください
 
 ## 開発フロー
 

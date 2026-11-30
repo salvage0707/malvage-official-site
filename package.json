@@ -13,7 +13,11 @@
     "format": "biome format --write",
     "typecheck": "tsc --noEmit",
     "check": "pnpm lint && pnpm typecheck",
-    "deploy": "pnpm build && wrangler deploy",
+    "build:staging": "CLOUDFLARE_ENV=staging vite build",
+    "build:prod": "CLOUDFLARE_ENV=production vite build",
+    "deploy": "pnpm deploy:prod",
+    "deploy:staging": "pnpm build:staging && wrangler deploy --env staging",
+    "deploy:prod": "pnpm build:prod && wrangler deploy --env production",
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
