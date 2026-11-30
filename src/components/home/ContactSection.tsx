@@ -1,5 +1,5 @@
 import { Button } from "#/components/ui/button";
-import { contactEmail, contactMailto } from "#/data/site";
+import { xProfileUrl } from "#/data/site";
 
 export function ContactSection() {
   return (
@@ -15,22 +15,18 @@ export function ContactSection() {
         </div>
         <div className="max-w-2xl">
           <p className="leading-relaxed text-muted-foreground">
-            開発メンバーの不足、AIツール導入、レビュー体制、開発プロセスの改善など、現状の課題を聞かせてください。困っていること、相談したい領域、希望時期が分かると話を進めやすいです。
+            開発メンバーの不足、AIツール導入、レビュー体制、開発プロセスの改善など、現状の課題をXのDMで聞かせてください。困っていること、相談したい領域、希望時期が分かると話を進めやすいです。
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-4">
+          <div className="mt-6">
             <Button
               asChild
               size="lg"
               className="bg-red-600 text-white hover:bg-red-700"
             >
-              <a href={contactMailto}>メールで相談する</a>
+              <a href={xProfileUrl} target="_blank" rel="noopener noreferrer">
+                XのDMで相談する
+              </a>
             </Button>
-            <a
-              href={`mailto:${contactEmail}`}
-              className="text-sm font-medium text-cyan-800 underline-offset-4 hover:underline dark:text-cyan-200"
-            >
-              {contactEmail}
-            </a>
           </div>
         </div>
       </div>

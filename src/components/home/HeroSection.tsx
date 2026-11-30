@@ -1,5 +1,5 @@
 import { Button } from "#/components/ui/button";
-import { contactMailto } from "#/data/site";
+import { xProfileUrl } from "#/data/site";
 import { ProfileAvatar } from "./ProfileHeader/ProfileAvatar";
 import { SocialLinks } from "./ProfileHeader/SocialLinks";
 
@@ -45,7 +45,9 @@ export function HeroSection() {
                 size="lg"
                 className="bg-red-600 text-white hover:bg-red-700"
               >
-                <a href={contactMailto}>相談する</a>
+                <a href={xProfileUrl} target="_blank" rel="noopener noreferrer">
+                  XのDMで相談する
+                </a>
               </Button>
               <a
                 href="#cases"
