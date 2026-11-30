@@ -1,12 +1,7 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { PageFooter } from "@/components/layouts/PageFooter";
+import { Link } from "@tanstack/react-router";
+import { PageFooter } from "#/components/layouts/PageFooter";
 
-export const metadata: Metadata = {
-  title: "404 Not Found | malvageee",
-};
-
-export default function NotFound() {
+export function NotFoundPage() {
   return (
     <div className="min-h-screen bg-background">
       <main className="max-w-2xl mx-auto px-6 py-16">
@@ -19,10 +14,9 @@ export default function NotFound() {
                 お探しのページは存在しないか、移動した可能性があります。
               </p>
             </div>
-
             <div className="pt-8">
               <Link
-                href="/"
+                to="/"
                 className="inline-block px-6 py-3 text-sm font-medium text-primary-foreground bg-primary rounded-lg hover:opacity-90 transition-opacity"
               >
                 ホームに戻る

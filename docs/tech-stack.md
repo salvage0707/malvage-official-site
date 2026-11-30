@@ -1,63 +1,56 @@
 # 技術スタック
 
-このドキュメントでは、プロジェクトで使用している技術スタックとそのバージョン情報を記載します。
+このドキュメントでは、プロジェクトで使用している技術スタックを記載します。
 
-## バージョン情報
+## コアフレームワーク
 
-### コアフレームワーク
-- **Next.js**: 15.5.4 (App Router)
-- **React**: 19.1.0
-- **TypeScript**: 5
+- **TanStack Start**: 1.170系（SSR・サーバー関数）
+- **TanStack Router**: 1.170系（ファイルベースルーティング）
+- **React**: 19系
+- **TypeScript**: 6系
 
-### スタイリング
+## ホスティング・ビルド
+
+- **Cloudflare Workers**: 本番実行環境
+- **@cloudflare/vite-plugin**: Workers 上での Vite アプリ実行
+- **Wrangler**: Workers デプロイ CLI
+- **Vite**: 8系
+
+## スタイリング
+
 - **Tailwind CSS**: v4
-- **tw-animate-css**: 1.4.0
-- **class-variance-authority**: 0.7.1
-- **tailwind-merge**: 3.3.1
+- **class-variance-authority**: コンポーネントバリアント管理
+- **tailwind-merge / clsx**: クラス名合成
+- **lucide-react**: アイコン
 
-### 開発ツール
-- **Biome**: 2.2.0 (linting and formatting)
-- **pnpm**: 9.13.2 (package manager)
+## 開発ツール
 
-### UIライブラリ
-- **lucide-react**: 0.545.0 (icons)
+- **Biome**: 2.2.0（lint / format）
+- **pnpm**: パッケージマネージャー
+
+## 外部データ
+
+- **Zenn RSS**: `https://zenn.dev/salvage0707/feed`
+  - サーバー関数で取得し、Activity の記事情報を自動更新
+  - 1時間のメモリキャッシュを使用
+  - 取得失敗時は `src/data/activities.json` にフォールバック
 
 ## 技術選定の理由
 
-### Next.js 15 + React 19
-- App Routerによる最新のReactアーキテクチャ
-- Server ComponentsとServer Actionsによるパフォーマンス最適化
-- Turbopackによる高速な開発体験
+### TanStack Start + Cloudflare Workers
+
+- SSRにより最新のZenn記事をビルドし直さず表示できる
+- Workers上で外部RSSをサーバーサイド取得できる
+- 静的配信だけでなく、今後の動的機能追加にも対応できる
+- Viteベースで開発・ビルドが高速
 
 ### Tailwind CSS v4
+
 - ユーティリティファーストによる高速な開発
-- PostCSSプラグインによる統合
 - OKLCHカラー空間によるモダンなカラー管理
+- shadcn/ui互換のデザイントークンを利用できる
 
 ### Biome
+
 - ESLintとPrettierの代替として高速
-- 設定ファイルが1つで管理が容易
-- Next.jsとReactのrecommendedルールをサポート
-
-### pnpm
-- npm/yarnより高速なインストール
-- ディスク容量の節約
-- より厳密な依存関係管理
-
-## 設定ファイル
-
-### TypeScript (tsconfig.json)
-- `@/*`パスエイリアス設定
-- Strict mode有効
-- Next.jsプラグイン統合
-
-### Biome (biome.json)
-- インデント: スペース2個
-- Git統合有効
-- インポート自動整理有効
-- Next.js/Reactのrecommendedルール適用
-
-### Tailwind (globals.css)
-- インラインテーマ設定
-- ライト/ダークモード対応
-- shadcn/ui互換のデザイントークン
+- 設定ファイルが1つで管理しやすい
