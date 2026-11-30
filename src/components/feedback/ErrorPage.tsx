@@ -1,24 +1,17 @@
-"use client";
-
+import type { ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { PageFooter } from "#/components/layouts/PageFooter";
 
-export default function GlobalError({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export function ErrorPage({ error, reset }: ErrorComponentProps) {
   useEffect(() => {
-    // エラーをログに記録
     console.error(error);
   }, [error]);
 
   return (
-    <html lang="ja">
-      <body>
-        <div className="min-h-screen bg-background flex items-center justify-center px-6">
-          <div className="max-w-2xl w-full text-center space-y-8">
+    <div className="min-h-screen bg-background">
+      <main className="max-w-2xl mx-auto px-6 py-16">
+        <div className="space-y-16">
+          <div className="space-y-8 text-center">
             <div className="space-y-4">
               <h1 className="text-8xl font-bold text-foreground/20">Error</h1>
               <h2 className="text-2xl font-bold">エラーが発生しました</h2>
@@ -28,7 +21,6 @@ export default function GlobalError({
                 もう一度お試しください。
               </p>
             </div>
-
             <div className="pt-8 flex gap-4 justify-center">
               <button
                 type="button"
@@ -46,7 +38,8 @@ export default function GlobalError({
             </div>
           </div>
         </div>
-      </body>
-    </html>
+        <PageFooter />
+      </main>
+    </div>
   );
 }

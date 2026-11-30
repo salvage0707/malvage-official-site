@@ -4,7 +4,7 @@
 
 ## プロジェクト概要
 
-Next.js (App Router) + Tailwind CSS v4を使用した公式サイトプロジェクトです。
+TanStack Start + Tailwind CSS v4 + Cloudflare Workers を使用した公式サイトプロジェクトです。
 
 ## 重要なドキュメント
 

@@ -7,7 +7,7 @@ export interface Activity {
   day: number;
   type: ActivityType;
   title: string;
-  description: string;
+  description?: string;
   link?: string;
   tags?: string[];
 }

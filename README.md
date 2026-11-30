@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# malvage-official-site
 
-## Getting Started
+まるべいじ（malvageee）の公式サイトです。TanStack Start と Cloudflare Workers で構築しています。
 
-First, run the development server:
+## 開発
+
+Node.js 24系とpnpmを使用します。
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+nvm use
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000 で確認できます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 主なコマンド
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm lint       # Biome によるチェック
+pnpm typecheck  # TypeScript による型チェック
+pnpm build      # Cloudflare Workers 向けビルド
+pnpm preview    # ビルド済みアプリのローカルプレビュー
+pnpm deploy     # Cloudflare Workers へデプロイ
+```
 
-## Learn More
+`pnpm deploy` には Cloudflare アカウントの認証（`wrangler login` または API トークン）が必要です。Vercelからの切替手順は [docs/cloudflare-cutover-plan.md](docs/cloudflare-cutover-plan.md) を参照してください。
 
-To learn more about Next.js, take a look at the following resources:
+## 構成
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- TanStack Start / TanStack Router
+- React 19
+- Tailwind CSS v4
+- Cloudflare Workers（`@cloudflare/vite-plugin`）
+- Biome
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Zenn の記事は `https://zenn.dev/salvage0707/feed` からサーバーサイドで取得し、Activity に反映します。取得に失敗した場合は `src/data/activities.json` の静的データへフォールバックします。
