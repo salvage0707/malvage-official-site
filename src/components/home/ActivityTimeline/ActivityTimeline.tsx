@@ -3,11 +3,14 @@ import type { Activity } from "./types";
 
 interface ActivityTimelineProps {
   activities: Activity[];
+  limit?: number;
 }
 
-export function ActivityTimeline({ activities }: ActivityTimelineProps) {
+export function ActivityTimeline({ activities, limit }: ActivityTimelineProps) {
+  const visibleActivities = limit ? activities.slice(0, limit) : activities;
+
   // 年ごとにグルーピング
-  const groupedByYear = activities.reduce(
+  const groupedByYear = visibleActivities.reduce(
     (acc, activity) => {
       if (!acc[activity.year]) {
         acc[activity.year] = [];
@@ -24,8 +27,25 @@ export function ActivityTimeline({ activities }: ActivityTimelineProps) {
     .sort((a, b) => b - a);
 
   return (
-    <section>
-      <h2 className="text-xl font-bold mb-8">Activity</h2>
+    <section id="activity" className="mt-20">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold tracking-wide text-cyan-700 uppercase dark:text-cyan-300">
+            Activity
+          </p>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">
+            最新の発信と活動
+          </h2>
+        </div>
+        <a
+          href="https://zenn.dev/salvage0707"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm font-medium text-cyan-800 underline-offset-4 hover:underline dark:text-cyan-200"
+        >
+          すべての記事をZennで見る
+        </a>
+      </div>
 
       <div className="relative">
         {/* Timeline vertical line */}
