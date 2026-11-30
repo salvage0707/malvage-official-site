@@ -13,7 +13,7 @@ export function HeroSection() {
           <a href="/" className="font-bold tracking-tight">
             malvageee
           </a>
-          <div className="hidden gap-5 text-muted-foreground sm:flex">
+          <div className="flex gap-3 text-xs text-muted-foreground sm:gap-5 sm:text-sm">
             <a href="#services" className="hover:text-foreground">
               支援内容
             </a>
