@@ -29,16 +29,6 @@ export const Route = createRootRoute({
         { rel: "icon", type: "image/png", href: "/icon.png" },
         { rel: "icon", type: "image/png", href: "/malvageee/icon.png" },
         { rel: "apple-touch-icon", type: "image/png", href: "/apple-icon.png" },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-          crossOrigin: "anonymous",
-        },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap",
-        },
       ],
       scripts: import.meta.env.PROD ? [{ children: gtmScript }] : [],
     };
