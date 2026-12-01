@@ -4,15 +4,15 @@ import { ProfileAvatar } from "./ProfileHeader/ProfileAvatar";
 import { SocialLinks } from "./ProfileHeader/SocialLinks";
 
 const consultationTopics = [
-  "React/TypeScriptの機能開発・改修",
-  "AI開発ツールの導入・運用",
-  "技術選定・レビュー・開発プロセス改善",
+  "Webサイト・Webアプリの新規開発・改修",
+  "既存システムの改善・運用",
+  "AIツール導入や開発進め方の相談",
 ];
 
 const strengths = [
-  "自社開発チームでの開発リード経験",
-  "実装からレビュー、運用改善まで対応",
-  "AI開発ツール検証とOSS公開の実績",
+  "Webエンジニアとしての実装経験",
+  "開発リードとしてのチーム運営経験",
+  "技術発信・OSS開発の実績",
 ];
 
 export function HeroSection() {
@@ -42,12 +42,12 @@ export function HeroSection() {
               開発支援・技術顧問
             </p>
             <h1 className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-tight md:text-5xl">
-              開発チームの実装と
+              Web開発の実装と
               <br />
-              技術判断を支えます
+              運用を支えます
             </h1>
             <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
-              社内に専任の開発組織がない会社、エンジニア不足のチーム、外部レビュアーを探しているチームが対象です。React/TypeScriptを中心に、次のことを相談できます。
+              社内に開発組織がない会社や、エンジニア不足のチーム向けに、Web開発全般を受託・支援します。
             </p>
             <ul className="mt-5 list-disc space-y-2 pl-5 font-medium marker:text-cyan-700">
               {consultationTopics.map((topic) => (
