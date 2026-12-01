@@ -49,7 +49,7 @@ export function HeroSection() {
             <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
               社内に専任の開発組織がない会社、エンジニア不足のチーム、外部レビュアーを探しているチームが対象です。React/TypeScriptを中心に、次のことを相談できます。
             </p>
-            <ul className="mt-5 space-y-2 border-l-2 border-cyan-700 pl-4 font-medium">
+            <ul className="mt-5 list-disc space-y-2 pl-5 font-medium marker:text-cyan-700">
               {consultationTopics.map((topic) => (
                 <li key={topic}>{topic}</li>
               ))}
@@ -83,9 +83,9 @@ export function HeroSection() {
                 </p>
               </div>
             </div>
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground marker:text-cyan-700">
               {strengths.map((strength) => (
-                <li key={strength}>— {strength}</li>
+                <li key={strength}>{strength}</li>
               ))}
             </ul>
             <div className="mt-4">
