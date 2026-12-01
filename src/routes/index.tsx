@@ -1,13 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AboutSection } from "#/components/home/AboutSection";
 import { ActivityTimeline } from "#/components/home/ActivityTimeline";
-import { ProfileHeader } from "#/components/home/ProfileHeader";
-import { SocialLinks } from "#/components/home/ProfileHeader/SocialLinks";
+import { CaseStudiesSection } from "#/components/home/CaseStudiesSection";
+import { ContactSection } from "#/components/home/ContactSection";
+import { HeroSection } from "#/components/home/HeroSection";
+import { ServicesSection } from "#/components/home/ServicesSection";
 import { PageFooter } from "#/components/layouts/PageFooter";
 import { profileName, siteDescription, siteName, siteUrl } from "#/data/site";
 import { getActivities } from "#/lib/activities";
 
-const title = "まるべいじ（malvageee）｜Webエンジニア";
+const title = "まるべいじ（malvageee）｜開発支援・技術顧問";
 const homepageUrl = `${siteUrl}/`;
 const ogImageUrl = `${siteUrl}/opengraph-image.png`;
 const profileId = `${homepageUrl}#person`;
@@ -22,7 +24,14 @@ const structuredData = {
       alternateName: siteName,
       url: homepageUrl,
       image: `${siteUrl}/malvageee/icon.png`,
-      jobTitle: "Webエンジニア",
+      jobTitle: "Webエンジニア / 開発支援・技術顧問",
+      knowsAbout: [
+        "React",
+        "TypeScript",
+        "Webアプリケーション開発",
+        "AI開発ツール導入",
+        "開発プロセス改善",
+      ],
       sameAs: [
         "https://github.com/salvage0707",
         "https://x.com/malvageee",
@@ -59,7 +68,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: `${profileName}のWebエンジニアポートフォリオ`,
+        content: `${profileName}の開発支援・技術顧問サイト`,
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
@@ -83,17 +92,17 @@ function Home() {
 
   return (
     <div className="min-h-screen bg-background">
-      <main className="max-w-2xl mx-auto px-6 py-16">
-        <div className="space-y-16">
-          <div className="space-y-8">
-            <ProfileHeader />
-            <AboutSection />
-            <SocialLinks />
-          </div>
-          <ActivityTimeline activities={activities} />
+      <main>
+        <HeroSection />
+        <div className="mx-auto max-w-5xl px-6 pb-16">
+          <ServicesSection />
+          <CaseStudiesSection />
+          <AboutSection />
+          <ActivityTimeline activities={activities} limit={6} />
+          <ContactSection />
         </div>
-        <PageFooter />
       </main>
+      <PageFooter />
     </div>
   );
 }

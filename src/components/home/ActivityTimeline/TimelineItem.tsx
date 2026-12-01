@@ -26,10 +26,8 @@ export function TimelineItem({ activity }: TimelineItemProps) {
     <article className="relative pl-12">
       <TimelineIcon type={type} />
 
-      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-        <span className="text-xs px-2 py-0.5 bg-primary/10 text-primary rounded">
-          {typeLabel}
-        </span>
+      <div className="flex items-center gap-2 text-xs text-muted-foreground">
+        <span>{typeLabel}</span>
         <time>{formattedDate}</time>
       </div>
 
