@@ -37,7 +37,7 @@ export const Route = createRootRoute({
         },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Geist+Mono&family=M+PLUS+Rounded+1c:wght@300;400;500;700&display=swap",
+          href: "https://fonts.googleapis.com/css2?family=Geist+Mono&family=Noto+Sans+JP:wght@400;500;700;900&display=swap",
         },
       ],
       scripts: import.meta.env.PROD ? [{ children: gtmScript }] : [],
